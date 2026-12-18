@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Κουίζ 3.1.3 - Κατασκευαστικά στοιχεία εναλλακτήρων</title>
+<style>
+:root {
+  --b:#1d4ed8; --bd:#0f3b82; --bl:#e8f0ff; --g:#15803d; --gl:#e9f8ef;
+  --r:#b91c1c; --rl:#fff0f0; --o:#f97316; --ol:#fff7ed; --p:#6d28d9; --pl:#f3e8ff;
+  --br:#d1d5db; --tx:#1f2937;
+}
+* { box-sizing:border-box; }
+body { margin:0; font-family:"Segoe UI", Arial, sans-serif; background:linear-gradient(180deg,#eef6ff,#fff); color:var(--tx); line-height:1.55; }
+header { background:linear-gradient(135deg,#0f3b82,#2563eb); color:white; text-align:center; padding:30px 16px; }
+main { max-width:1120px; margin:22px auto; padding:0 14px 42px; }
+section { background:white; border:1px solid var(--br); border-radius:18px; box-shadow:0 7px 20px #0001; margin:18px 0; padding:22px; }
+h1 { margin:0 0 8px; font-size:clamp(1.35rem,3vw,2.2rem); }
+h2 { margin-top:0; color:var(--bd); border-left:6px solid var(--b); padding-left:12px; }
+.note { background:var(--bl); border-left:5px solid var(--b); border-radius:12px; padding:12px 14px; margin:12px 0; }
+.warn { background:var(--ol); border-left:5px solid var(--o); border-radius:12px; padding:12px 14px; margin:12px 0; }
+.grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(275px,1fr)); gap:14px; }
+.box,.q,.scenario { background:#fbfdff; border:1px solid #e5e7eb; border-radius:14px; padding:14px; }
+.formula { display:inline-block; background:#f8fafc; border:1px solid #e2e8f0; border-radius:10px; padding:5px 8px; margin:3px; font-weight:800; }
+label.opt { display:block; background:#fff; border:1px solid #e5e7eb; border-radius:10px; padding:8px 10px; margin:6px 0; cursor:pointer; }
+button { background:var(--b); color:white; border:0; border-radius:12px; padding:10px 14px; font-weight:700; cursor:pointer; margin:6px 6px 6px 0; }
+button.gray { background:#475569; } button.orange { background:var(--o); }
+.res,.fb { display:none; margin-top:10px; border-radius:12px; padding:10px 12px; font-weight:700; }
+.ok { background:var(--gl); color:var(--g); border:1px solid #a7f3d0; }
+.bad { background:var(--rl); color:var(--r); border:1px solid #fecaca; }
+.key { display:none; background:var(--ol); border:1px solid #fed7aa; border-left:5px solid var(--o); border-radius:12px; margin-top:12px; padding:12px; }
+.correct { background:var(--gl)!important; border-color:#86efac!important; }
+.wrong { background:var(--rl)!important; border-color:#fecaca!important; }
+.bank,.dropgrid { border:1px dashed #cbd5e1; border-radius:16px; padding:14px; background:#f8fafc; touch-action:manipulation; }
+.chips { display:flex; flex-wrap:wrap; gap:10px; min-height:54px; }
+.chip { background:white; border:1px solid #cbd5e1; border-radius:999px; padding:9px 12px; cursor:grab; user-select:none; box-shadow:0 2px 7px #0000000d; }
+.chip.selected { outline:3px solid #fbbf24; background:#fffbeb; }
+.dropgrid { display:grid; grid-template-columns:repeat(auto-fit,minmax(245px,1fr)); gap:12px; }
+.zone { background:white; border:2px dashed #cbd5e1; border-radius:16px; padding:12px; min-height:175px; }
+.zone.over { background:#eef6ff; border-color:#60a5fa; }
+.zone h3 { margin:0 0 8px; color:var(--bd); font-size:1rem; }
+.zone .chips { display:block; }
+.zone .chip { display:block; border-radius:12px; margin:7px 0; }
+.chip.good { background:var(--gl); border-color:#86efac; }
+.chip.miss { background:var(--rl); border-color:#fecaca; }
+.small { font-size:.92rem; color:#475569; }
+@media print { header,button { display:none; } .key { display:block; } section { box-shadow:none; } }
+</style>
+</head>
+<body>
+<header>
+<h1>Παρουσίαση – Εξάσκηση: Κατασκευαστικά στοιχεία εναλλακτήρων</h1>
+<p>Κεφάλαιο 3.1.3 — στάτης, δρομέας, μαγνητικοί πόλοι, επαγωγικό τύμπανο, εναλλακτήρες εξωτερικών/εσωτερικών πόλων και στροβιλοεναλλακτήρες.</p>
+</header>
+<main>
+
+<section>
+<h2>Σύντομη παρουσίαση — μόνο κεφ. 3.1.3</h2>
+<div class="note"><strong>Σημείωση:</strong> Εδώ δεν εξετάζουμε ακροδέκτες και συνδεσμολογίες μονοφασικών/τριφασικών εναλλακτήρων. Αυτά ανήκουν στο επόμενο κεφάλαιο 3.1.4.</div>
+<div class="grid">
+<div class="box"><h3>1. Γενικά μέρη</h3>
+<p>Κάθε εναλλακτήρας έχει <strong>στάτη</strong>, δηλαδή το ακίνητο μέρος, και <strong>δρομέα</strong>, δηλαδή το περιστρεφόμενο μέρος. Για τη διέγερση υπάρχουν μαγνητικοί πόλοι, ενώ στο <strong>επαγωγικό τύμπανο</strong> βρίσκεται το τύλιγμα από το οποίο παίρνουμε Η.Ε.Δ., τάση και Ε.Ρ.</p></div>
+<div class="box"><h3>2. Εξωτερικοί πόλοι</h3>
+<p>Οι μαγνητικοί πόλοι βρίσκονται στο <strong>στάτη</strong>, ενώ το επαγωγικό τύμπανο βρίσκεται στο <strong>δρομέα</strong>. Ο στάτης στηρίζει τη μηχανή και δημιουργεί καθορισμένη μαγνητική ροή.</p>
+<p class="small">Μέρη στάτη: ζύγωμα, μαγνητικοί πόλοι και τύλιγμα διέγερσης, καλύμματα, ψηκτροφορέας και ψήκτρες, κιβώτιο ακροδεκτών και βάση.</p></div>
+<div class="box"><h3>3. Εσωτερικοί πόλοι</h3>
+<p>Το επαγωγικό τύμπανο βρίσκεται στο <strong>στάτη</strong>, ενώ οι μαγνητικοί πόλοι βρίσκονται στο <strong>δρομέα</strong>. Έτσι το τύλιγμα παραγωγής είναι ακίνητο.</p>
+<p class="small">Μέρη στάτη: ζύγωμα με κέλυφος, επαγωγικό τύμπανο με πυρήνα και τύλιγμα, ψηκτροφορέας με ψήκτρες, καλύμματα, κιβώτιο ακροδεκτών.</p></div>
+<div class="box"><h3>4. Στροβιλοεναλλακτήρες</h3>
+<p>Είναι ειδικοί εναλλακτήρες με εσωτερικούς πόλους για μεγάλες ταχύτητες περιστροφής. Ο δρομέας τους δεν έχει φανερούς πόλους, αλλά μακρόστενο κυλινδρικό τύμπανο με αυλάκια για το τύλιγμα διέγερσης.</p></div>
+</div>
+
+<div class="warn"><strong>Κεντρική διάκριση:</strong> Εξωτερικοί πόλοι → πόλοι στο στάτη, επαγωγικό τύμπανο στο δρομέα. Εσωτερικοί πόλοι → επαγωγικό τύμπανο στο στάτη, πόλοι στο δρομέα.</div>
+</section>
+
+<section>
+<h2>Μέρος Α — Κουίζ θεωρίας</h2>
+<div id="theory"></div>
+<button onclick="checkMC('theory', theory, 'resTheory')">Έλεγχος</button>
+<button class="gray" onclick="resetMC('theory','resTheory')">Καθαρισμός</button>
+<button class="orange" onclick="toggle('keyTheory')">Λύσεις</button>
+<div id="resTheory" class="res"></div><div id="keyTheory" class="key"></div>
+</section>
+
+<section>
+<h2>Μέρος Β — Drag & Drop: Κατασκευαστικά στοιχεία</h2>
+<div class="note">Σύρε κάθε καρτέλα στη σωστή κατηγορία. Σε κινητό/tablet πάτησε καρτέλα και μετά το πλαίσιο κατηγορίας.</div>
+<div class="bank"><h3>Καρτέλες</h3><div id="bank" class="chips"></div></div><br>
+<div class="dropgrid">
+<div class="zone" data-zone="general"><h3>Α. Γενικά μέρη</h3><div class="chips"></div></div>
+<div class="zone" data-zone="external"><h3>Β. Εξωτερικοί πόλοι</h3><div class="chips"></div></div>
+<div class="zone" data-zone="external_stator"><h3>Γ. Στάτης εξωτερικών πόλων</h3><div class="chips"></div></div>
+<div class="zone" data-zone="internal"><h3>Δ. Εσωτερικοί πόλοι</h3><div class="chips"></div></div>
+<div class="zone" data-zone="internal_stator"><h3>Ε. Στάτης / επαγωγικό τύμπανο εσωτερικών πόλων</h3><div class="chips"></div></div>
+<div class="zone" data-zone="advantage"><h3>ΣΤ. Πλεονέκτημα / μειονέκτημα εσωτερικών πόλων</h3><div class="chips"></div></div>
+<div class="zone" data-zone="turbo"><h3>Ζ. Στροβιλοεναλλακτήρες</h3><div class="chips"></div></div>
+</div>
+<button onclick="checkDrag()">Έλεγχος ταξινόμησης</button>
+<button class="gray" onclick="resetDrag()">Ανακάτεμα</button>
+<button class="orange" onclick="toggle('keyB')">Λύσεις</button>
+<div id="resB" class="res"></div><div id="keyB" class="key"></div>
+</section>
+
+<section>
+<h2>Μέρος Γ — Αναγνώριση στοιχείων</h2>
+<div id="identify"></div>
+<button onclick="checkMC('identify', identify, 'resIdentify')">Έλεγχος</button>
+<button class="gray" onclick="resetMC('identify','resIdentify')">Καθαρισμός</button>
+<button class="orange" onclick="toggle('keyIdentify')">Λύσεις</button>
+<div id="resIdentify" class="res"></div><div id="keyIdentify" class="key"></div>
+</section>
+
+<section>
+<h2>Μέρος Δ — Σενάρια θεωρίας</h2>
+<div class="note">Οι ερωτήσεις εστιάζουν στη θεωρία του κεφ. 3.1.3 και όχι σε ακροδέκτες/συνδεσμολογίες του επόμενου κεφαλαίου.</div>
+<div id="scenarios"></div>
+<button onclick="checkMC('scenarios', scenarios, 'resScenarios')">Έλεγχος</button>
+<button class="gray" onclick="resetMC('scenarios','resScenarios')">Καθαρισμός</button>
+<button class="orange" onclick="toggle('keyScenarios')">Λύσεις</button>
+<div id="resScenarios" class="res"></div><div id="keyScenarios" class="key"></div>
+</section>
+
+</main>
+<script>
+const theory = [{"q": "Οι εναλλακτήρες, όπως και οι γεννήτριες Σ.Ρ., αποτελούνται από στάτη και δρομέα.", "choices": ["Σωστό", "Λάθος"], "correct": 0, "exp": "Σωστό. Ο στάτης είναι το ακίνητο μέρος και ο δρομέας το περιστρεφόμενο μέρος της μηχανής."}, {"q": "Ο στάτης είναι:", "choices": ["το περιστρεφόμενο μέρος", "το ακίνητο μέρος", "το φορτίο της μηχανής", "μόνο το κιβώτιο ακροδεκτών"], "correct": 1, "exp": "Ο στάτης είναι το ακίνητο μέρος της μηχανής."}, {"q": "Ο δρομέας είναι:", "choices": ["το ακίνητο μέρος", "το μέρος που δεν έχει σχέση με την περιστροφή", "το περιστρεφόμενο μέρος", "μόνο το κάλυμμα"], "correct": 2, "exp": "Ο δρομέας είναι το περιστρεφόμενο μέρος της μηχανής."}, {"q": "Για τη δημιουργία του μαγνητικού πεδίου στους εναλλακτήρες υπάρχουν μαγνητικοί πόλοι.", "choices": ["Λάθος", "Σωστό"], "correct": 1, "exp": "Σωστό. Οι μαγνητικοί πόλοι δημιουργούν το μαγνητικό πεδίο της διέγερσης."}, {"q": "Το επαγωγικό τύμπανο είναι το μέρος στο οποίο τοποθετείται το τύλιγμα από το οποίο παίρνουμε Η.Ε.Δ., τάση και τελικά Ε.Ρ.", "choices": ["Σωστό", "Λάθος"], "correct": 0, "exp": "Σωστό. Στο επαγωγικό τύμπανο τοποθετείται το τύλιγμα παραγωγής."}, {"q": "Στους εναλλακτήρες με εξωτερικούς πόλους, το επαγωγικό τύμπανο βρίσκεται:", "choices": ["στο στάτη", "στο δρομέα", "στο κιβώτιο ακροδεκτών", "εκτός μηχανής"], "correct": 1, "exp": "Στους εναλλακτήρες με εξωτερικούς πόλους, το επαγωγικό τύμπανο βρίσκεται στο δρομέα."}, {"q": "Στους εναλλακτήρες με εσωτερικούς πόλους, το επαγωγικό τύμπανο βρίσκεται:", "choices": ["στο δρομέα", "στο στάτη", "στον ανεμιστήρα", "στις ψήκτρες μόνο"], "correct": 1, "exp": "Στους εναλλακτήρες με εσωτερικούς πόλους, το επαγωγικό τύμπανο βρίσκεται στο στάτη."}, {"q": "Στους εναλλακτήρες με εξωτερικούς πόλους, ο στάτης έχει προορισμό να στηρίζει τη μηχανή και να δημιουργεί καθορισμένη μαγνητική ροή.", "choices": ["Λάθος", "Σωστό"], "correct": 1, "exp": "Σωστό. Ο στάτης έχει μηχανική στήριξη και μαγνητικό ρόλο."}, {"q": "Στους εναλλακτήρες με εξωτερικούς πόλους, το ζύγωμα δέχεται:", "choices": ["μόνο το φορτίο", "μόνο τον ανεμιστήρα", "τους μαγνητικούς πόλους και το τύλιγμα διέγερσης", "μόνο το βολτόμετρο"], "correct": 2, "exp": "Στο ζύγωμα τοποθετούνται οι μαγνητικοί πόλοι και το τύλιγμα διέγερσης."}, {"q": "Στους εναλλακτήρες με εξωτερικούς πόλους, στοιχεία του στάτη είναι και τα καλύμματα, ο ψηκτροφορέας με τις ψήκτρες, το κιβώτιο ακροδεκτών και η βάση.", "choices": ["Σωστό", "Λάθος"], "correct": 0, "exp": "Σωστό. Αυτά αναφέρονται ως βασικά μέρη του στάτη αυτού του τύπου."}, {"q": "Στους εναλλακτήρες με εσωτερικούς πόλους, ο δρομέας φέρει τους μαγνητικούς πόλους.", "choices": ["Λάθος", "Σωστό"], "correct": 1, "exp": "Σωστό. Οι πόλοι είναι στο δρομέα και περιστρέφονται."}, {"q": "Ο στάτης εναλλακτήρα με εσωτερικούς πόλους αποτελείται κυρίως από ζύγωμα με κέλυφος, επαγωγικό τύμπανο με πυρήνα και τύλιγμα, ψηκτροφορέα με ψήκτρες, καλύμματα και κιβώτιο ακροδεκτών.", "choices": ["Σωστό", "Λάθος"], "correct": 0, "exp": "Σωστό. Αυτά είναι τα κύρια μέρη του στάτη όπως παρουσιάζονται στο κεφάλαιο."}, {"q": "Ο πυρήνας του επαγωγικού τύμπανου κατασκευάζεται από πολλά σιδηροελάσματα με εγκοπές.", "choices": ["Λάθος", "Σωστό"], "correct": 1, "exp": "Σωστό. Τα ελάσματα σχηματίζουν οδοντώσεις/αυλάκια όπου τοποθετείται το τύλιγμα."}, {"q": "Στους εναλλακτήρες με εσωτερικούς πόλους, κερδίζουμε περισσότερο χώρο για το τύλιγμα του τύμπανου και διευκολύνονται οι μονώσεις για μεγαλύτερες τάσεις.", "choices": ["Σωστό", "Λάθος"], "correct": 0, "exp": "Σωστό. Αυτό είναι βασικό πλεονέκτημα αυτού του τύπου."}, {"q": "Μειονέκτημα στους εναλλακτήρες με εσωτερικούς πόλους είναι ότι οι πόλοι καταπονούνται από φυγόκεντρες δυνάμεις κατά την περιστροφή.", "choices": ["Λάθος", "Σωστό"], "correct": 1, "exp": "Σωστό. Οι περιστρεφόμενοι πόλοι καταπονούνται μηχανικά."}, {"q": "Οι στροβιλοεναλλακτήρες είναι ειδικοί εναλλακτήρες με εσωτερικούς πόλους, κατάλληλοι για μεγάλες ταχύτητες περιστροφής.", "choices": ["Σωστό", "Λάθος"], "correct": 0, "exp": "Σωστό. Χρησιμοποιούνται με ατμοστρόβιλους ή αεριοστρόβιλους θερμικών σταθμών."}];
+const cards = [{"text": "Ακίνητο μέρος της μηχανής", "zone": "general"}, {"text": "Περιστρεφόμενο μέρος της μηχανής", "zone": "general"}, {"text": "Μαγνητικοί πόλοι για τη διέγερση", "zone": "general"}, {"text": "Επαγωγικό τύμπανο για το τύλιγμα παραγωγής", "zone": "general"}, {"text": "Το επαγωγικό τύμπανο βρίσκεται στο δρομέα", "zone": "external"}, {"text": "Οι πόλοι βρίσκονται στο στάτη", "zone": "external"}, {"text": "Ο στάτης δημιουργεί καθορισμένη μαγνητική ροή", "zone": "external"}, {"text": "Κατάλληλοι για μικρές ισχείς και χαμηλές τάσεις", "zone": "external"}, {"text": "Ζύγωμα με μαγνητικούς πόλους και τύλιγμα διέγερσης", "zone": "external_stator"}, {"text": "Καλύμματα ή καπάκια", "zone": "external_stator"}, {"text": "Ψηκτροφορέας και ψήκτρες", "zone": "external_stator"}, {"text": "Κιβώτιο ακροδεκτών και βάση", "zone": "external_stator"}, {"text": "Το επαγωγικό τύμπανο βρίσκεται στο στάτη", "zone": "internal"}, {"text": "Οι μαγνητικοί πόλοι βρίσκονται στο δρομέα", "zone": "internal"}, {"text": "Περιστρέφονται οι πόλοι", "zone": "internal"}, {"text": "Κατάλληλοι για μεγαλύτερες τάσεις", "zone": "internal"}, {"text": "Ζύγωμα με εξωτερικό κέλυφος", "zone": "internal_stator"}, {"text": "Πυρήνας και τύλιγμα επαγωγικού τύμπανου", "zone": "internal_stator"}, {"text": "Σιδηροελάσματα με εγκοπές", "zone": "internal_stator"}, {"text": "Αυλάκια για το τύλιγμα", "zone": "internal_stator"}, {"text": "Μεγαλύτερος χώρος για το τύλιγμα", "zone": "advantage"}, {"text": "Ευκολότερες μονώσεις για μεγάλες τάσεις", "zone": "advantage"}, {"text": "Καταπόνηση πόλων από φυγόκεντρες δυνάμεις", "zone": "advantage"}, {"text": "Μειονέκτημα περιστρεφόμενων πόλων", "zone": "advantage"}, {"text": "Ειδικός τύπος με εσωτερικούς πόλους", "zone": "turbo"}, {"text": "Λειτουργία με μεγάλες ταχύτητες", "zone": "turbo"}, {"text": "Ατμοστρόβιλοι και αεριοστρόβιλοι", "zone": "turbo"}, {"text": "Κυλινδρικός δρομέας χωρίς φανερούς πόλους", "zone": "turbo"}, {"text": "Αυλάκια για το τύλιγμα διέγερσης", "zone": "turbo"}, {"text": "Συνήθως ένα ζεύγος πόλων", "zone": "turbo"}];
+const identify = [{"q": "Σε μια μηχανή βλέπεις ότι το επαγωγικό τύμπανο είναι στο δρομέα και οι πόλοι στο στάτη. Ποιος τύπος εναλλακτήρα είναι;", "choices": ["Με εξωτερικούς πόλους", "Με εσωτερικούς πόλους", "Στροβιλοεναλλακτήρας μόνο", "Μετασχηματιστής"], "correct": 0, "exp": "Επαγωγικό τύμπανο στο δρομέα σημαίνει εναλλακτήρας με εξωτερικούς πόλους."}, {"q": "Σε άλλη μηχανή το επαγωγικό τύμπανο είναι στο στάτη και οι πόλοι στο δρομέα. Ποιος τύπος είναι;", "choices": ["Με εξωτερικούς πόλους", "Με εσωτερικούς πόλους", "Μ/Σ οργάνων", "Κινητήρας Σ.Ρ. σειράς"], "correct": 1, "exp": "Επαγωγικό τύμπανο στο στάτη και πόλοι στο δρομέα σημαίνει εναλλακτήρας με εσωτερικούς πόλους."}, {"q": "Ποιο εξάρτημα δέχεται τους μαγνητικούς πόλους και το τύλιγμα διέγερσης στον στάτη εναλλακτήρα με εξωτερικούς πόλους;", "choices": ["Το ζύγωμα", "Το φορτίο", "Το βολτόμετρο", "Η γείωση"], "correct": 0, "exp": "Στο ζύγωμα τοποθετούνται οι μαγνητικοί πόλοι και το τύλιγμα διέγερσης."}, {"q": "Ποιο μέρος του εναλλακτήρα είναι υπεύθυνο να στηρίζει τη μηχανή και, στους εξωτερικούς πόλους, να δημιουργεί καθορισμένη μαγνητική ροή;", "choices": ["Το φορτίο", "Ο στάτης", "Το δίκτυο", "Ο διακόπτης"], "correct": 1, "exp": "Ο στάτης έχει ρόλο στήριξης και μαγνητικής ροής στους εναλλακτήρες με εξωτερικούς πόλους."}, {"q": "Ποιο μέρος φέρει το τύλιγμα από το οποίο παίρνουμε Η.Ε.Δ. και τάση;", "choices": ["Το επαγωγικό τύμπανο", "Το καπάκι", "Η βάση", "Το έδρανο μόνο"], "correct": 0, "exp": "Στο επαγωγικό τύμπανο τοποθετείται το τύλιγμα παραγωγής."}, {"q": "Γιατί ο πυρήνας του επαγωγικού τύμπανου έχει αυλάκια;", "choices": ["Για διακόσμηση", "Για να τοποθετηθεί μέσα τους το τύλιγμα", "Για να καταργηθούν οι πόλοι", "Για να μη χρειάζεται διέγερση"], "correct": 1, "exp": "Τα αυλάκια δέχονται το τύλιγμα του επαγωγικού τύμπανου."}, {"q": "Ποια κατασκευή ταιριάζει στους στροβιλοεναλλακτήρες;", "choices": ["Δρομέας με μακρόστενο κυλινδρικό τύμπανο χωρίς φανερούς πόλους", "Δρομέας χωρίς τύλιγμα διέγερσης", "Πάντα επαγωγικό τύμπανο στο δρομέα", "Μηχανή χωρίς στάτη"], "correct": 0, "exp": "Ο δρομέας τους είναι μακρόστενος κυλινδρικός, χωρίς φανερούς πόλους."}, {"q": "Ποια μηχανική καταπόνηση εμφανίζεται στους περιστρεφόμενους πόλους;", "choices": ["Φυγόκεντρες δυνάμεις", "Υδραυλική πίεση μόνο", "Μηδενική τριβή", "Χημική διάβρωση ως βασική αρχή"], "correct": 0, "exp": "Οι πόλοι του δρομέα καταπονούνται από φυγόκεντρες δυνάμεις."}, {"q": "Ποιο είδος εναλλακτήρα προτιμάται όταν θέλουμε περισσότερο χώρο για το τύλιγμα του τύμπανου και ευκολότερη μόνωση υψηλής τάσης;", "choices": ["Με εξωτερικούς πόλους", "Με εσωτερικούς πόλους", "Μόνο μονοφασικός του επόμενου κεφαλαίου", "Μ/Σ τάσης"], "correct": 1, "exp": "Οι εναλλακτήρες με εσωτερικούς πόλους δίνουν περισσότερο χώρο για το τύλιγμα στο στάτη."}, {"q": "Ποιο μέρος είναι κατά βάση ακίνητο στους στροβιλοεναλλακτήρες και μοιάζει με τον στάτη των εναλλακτήρων με εσωτερικούς πόλους;", "choices": ["Ο στάτης", "Ο άξονας", "Ο ανεμιστήρας", "Το φορτίο"], "correct": 0, "exp": "Ο στάτης των στροβιλοεναλλακτήρων είναι σχεδόν όμοιος με τον στάτη των εναλλακτήρων με εσωτερικούς πόλους."}];
+const scenarios = [{"q": "Θέλουμε εναλλακτήρα μικρής ισχύος και χαμηλής τάσης. Ποιος κατασκευαστικός τύπος ταιριάζει περισσότερο;", "choices": ["Με εξωτερικούς πόλους", "Μ/Σ έντασης", "Ανορθωτής", "Ασύγχρονος κινητήρας"], "correct": 0, "exp": "Οι εναλλακτήρες με εξωτερικούς πόλους είναι κατάλληλοι για μικρές ισχείς και χαμηλές τάσεις."}, {"q": "Θέλουμε εναλλακτήρα για μεγαλύτερες τάσεις, όπου η μόνωση του τυλίγματος πρέπει να γίνεται ευκολότερα. Τι προτιμάμε;", "choices": ["Με εξωτερικούς πόλους", "Με εσωτερικούς πόλους", "Χωρίς δρομέα", "Χωρίς επαγωγικό τύμπανο"], "correct": 1, "exp": "Στους εναλλακτήρες με εσωτερικούς πόλους υπάρχει περισσότερος χώρος για το τύλιγμα του τύμπανου και γίνονται ευκολότερα οι μονώσεις."}, {"q": "Σε εργαστηριακή αναγνώριση βλέπεις στον στάτη ζύγωμα, καλύμματα, ψηκτροφορέα με ψήκτρες, κιβώτιο ακροδεκτών και βάση. Σε ποιον τύπο αναφέρεται αυτή η περιγραφή;", "choices": ["Στάτης εναλλακτήρα με εξωτερικούς πόλους", "Δρομέας στροβιλοεναλλακτήρα", "Πυκνωτής", "Μ/Σ 1:1"], "correct": 0, "exp": "Αυτά είναι μέρη του στάτη εναλλακτήρα με εξωτερικούς πόλους."}, {"q": "Σε εικόνα βλέπεις πυρήνα από πολλά κυκλικά σιδηροελάσματα με εγκοπές. Τι πιθανότατα αναγνωρίζεις;", "choices": ["Πυρήνα επαγωγικού τύμπανου", "Μόνο καπάκι", "Ψήκτρα", "Βάση μηχανής"], "correct": 0, "exp": "Ο πυρήνας του επαγωγικού τύμπανου αποτελείται από σιδηροελάσματα με εγκοπές."}, {"q": "Σε δρομέα στροβιλοεναλλακτήρα δεν βλέπεις φανερούς πόλους. Τι πρέπει να θυμηθείς;", "choices": ["Είναι λάθος κατασκευή", "Ο δρομέας του είναι κυλινδρικός με αυλάκια για το τύλιγμα διέγερσης", "Δεν υπάρχει διέγερση", "Δεν υπάρχει στάτης"], "correct": 1, "exp": "Ο δρομέας στροβιλοεναλλακτήρα δεν έχει φανερούς πόλους, αλλά κυλινδρικό τύμπανο με αυλάκια."}, {"q": "Ποια φράση δεν ταιριάζει στο κεφάλαιο 3.1.3;", "choices": ["Στάτης και δρομέας", "Επαγωγικό τύμπανο", "Σύνδεση αστέρα/τριγώνου ακροδεκτών", "Στροβιλοεναλλακτήρας"], "correct": 2, "exp": "Η σύνδεση ακροδεκτών αστέρα/τριγώνου ανήκει στην επόμενη ενότητα, όχι στην 3.1.3."}, {"q": "Γιατί στον νέο σχεδιασμό του κουίζ δεν πρέπει να μιλάμε αναλυτικά για U-X, V-Y, W-Z;", "choices": ["Γιατί αυτά ανήκουν στο επόμενο κεφάλαιο για ακροδέκτες/συνδεσμολογίες", "Γιατί δεν υπάρχουν ποτέ σε εναλλακτήρες", "Γιατί είναι σύμβολα Μ/Σ", "Γιατί αφορούν μόνο συνεχές ρεύμα"], "correct": 0, "exp": "Τα U-X, V-Y, W-Z ανήκουν στην ενότητα 3.1.4 για ακροδέκτες και συνδεσμολογίες."}, {"q": "Ένας μαθητής λέει: «Στον εναλλακτήρα με εσωτερικούς πόλους, το επαγωγικό τύμπανο είναι ακίνητο». Είναι σωστό;", "choices": ["Ναι, βρίσκεται στο στάτη", "Όχι, βρίσκεται πάντα στο δρομέα", "Όχι, δεν υπάρχει τύμπανο", "Ναι, αλλά μόνο σε Μ/Σ"], "correct": 0, "exp": "Στους εσωτερικούς πόλους το επαγωγικό τύμπανο βρίσκεται στο στάτη, άρα είναι ακίνητο."}, {"q": "Ποιο είναι το βασικό πρόβλημα που πρέπει να προσέξουμε στους εναλλακτήρες με εσωτερικούς πόλους;", "choices": ["Η μηχανική καταπόνηση των περιστρεφόμενων πόλων", "Η απουσία στάτη", "Η απουσία μαγνητικού πεδίου", "Η αδυναμία να παραχθεί Ε.Ρ."], "correct": 0, "exp": "Οι περιστρεφόμενοι πόλοι καταπονούνται από φυγόκεντρες δυνάμεις."}, {"q": "Σε θερμικό σταθμό με ατμοστρόβιλο που δίνει πολύ μεγάλη ταχύτητα περιστροφής, ποιος τύπος ταιριάζει;", "choices": ["Στροβιλοεναλλακτήρας", "Μ/Σ οργάνων", "Αυτομετασχηματιστής", "Κινητήρας Σ.Ρ. σειράς"], "correct": 0, "exp": "Οι στροβιλοεναλλακτήρες κατασκευάζονται για μεγάλες ταχύτητες περιστροφής από ατμοστρόβιλους ή αεριοστρόβιλους."}];
+
+function shuffle(a) {
+  const arr = [...a];
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+}
+function toggle(id) {
+  const e = document.getElementById(id);
+  e.style.display = e.style.display === "block" ? "none" : "block";
+}
+
+function renderMC(containerId, data, keyId) {
+  const box = document.getElementById(containerId);
+  box.innerHTML = "";
+  data.forEach((q, i) => {
+    const div = document.createElement("div");
+    div.className = "q";
+    let html = `<p><b>${i+1}. ${q.q}</b></p>`;
+    q.choices.forEach((c, j) => html += `<label class="opt"><input type="radio" name="${containerId}_${i}" value="${j}"> ${c}</label>`);
+    html += `<div id="${containerId}_fb_${i}" class="fb"></div>`;
+    div.innerHTML = html;
+    box.appendChild(div);
+  });
+  document.getElementById(keyId).innerHTML = "<b>Λύσεις:</b><br>" + data.map((q,i)=>`${i+1}. ${q.choices[q.correct]} — ${q.exp}`).join("<br>");
+}
+
+function checkMC(containerId, data, resId) {
+  let score = 0;
+  data.forEach((q, i) => {
+    document.querySelectorAll(`input[name="${containerId}_${i}"]`).forEach(inp => {
+      const lab = inp.closest("label");
+      lab.classList.remove("correct","wrong");
+      if (Number(inp.value) === q.correct) lab.classList.add("correct");
+      if (inp.checked && Number(inp.value) !== q.correct) lab.classList.add("wrong");
+    });
+    const checked = document.querySelector(`input[name="${containerId}_${i}"]:checked`);
+    const fb = document.getElementById(`${containerId}_fb_${i}`);
+    fb.style.display = "block";
+    if (checked && Number(checked.value) === q.correct) {
+      score++;
+      fb.className = "fb ok";
+      fb.textContent = "Σωστό! " + q.exp;
+    } else {
+      fb.className = "fb bad";
+      fb.textContent = "Θέλει διόρθωση. " + q.exp;
+    }
+  });
+  const r = document.getElementById(resId);
+  r.style.display = "block";
+  r.className = "res " + (score >= Math.ceil(data.length*0.7) ? "ok" : "bad");
+  r.textContent = `Σκορ: ${score}/${data.length}`;
+}
+
+function resetMC(containerId, resId) {
+  document.querySelectorAll(`#${containerId} input`).forEach(i => i.checked = false);
+  document.querySelectorAll(`#${containerId} label`).forEach(l => l.classList.remove("correct","wrong"));
+  document.querySelectorAll(`#${containerId} .fb`).forEach(f => f.style.display = "none");
+  document.getElementById(resId).style.display = "none";
+}
+
+let selected = null;
+function addChipEvents(chip) {
+  chip.draggable = true;
+  chip.addEventListener("dragstart", e => e.dataTransfer.setData("text/plain", chip.id));
+  chip.addEventListener("click", () => {
+    if (selected) selected.classList.remove("selected");
+    selected = chip;
+    chip.classList.add("selected");
+  });
+}
+function renderDrag() {
+  const bank = document.getElementById("bank");
+  bank.innerHTML = "";
+  document.querySelectorAll(".zone .chips").forEach(z => z.innerHTML = "");
+  shuffle(cards).forEach((c, i) => {
+    const chip = document.createElement("div");
+    chip.className = "chip";
+    chip.textContent = c.text;
+    chip.dataset.zone = c.zone;
+    chip.id = "chip_" + i + "_" + Math.random().toString(16).slice(2);
+    addChipEvents(chip);
+    bank.appendChild(chip);
+  });
+  document.getElementById("resB").style.display = "none";
+  document.getElementById("keyB").innerHTML =
+    "<b>Λύσεις:</b><br>" +
+    "Γενικά: στάτης/δρομέας, μαγνητικοί πόλοι, επαγωγικό τύμπανο.<br>" +
+    "Εξωτερικοί πόλοι: πόλοι στο στάτη, επαγωγικό τύμπανο στο δρομέα, μικρές ισχείς/χαμηλές τάσεις.<br>" +
+    "Στάτης εξωτερικών πόλων: ζύγωμα, πόλοι/διέγερση, καλύμματα, ψήκτρες, κιβώτιο ακροδεκτών/βάση.<br>" +
+    "Εσωτερικοί πόλοι: επαγωγικό τύμπανο στο στάτη, πόλοι στο δρομέα, περιστρεφόμενοι πόλοι, μεγαλύτερες τάσεις.<br>" +
+    "Στάτης εσωτερικών πόλων: κέλυφος, πυρήνας/τύλιγμα, σιδηροελάσματα, αυλάκια.<br>" +
+    "Πλεονέκτημα/μειονέκτημα: χώρος, μόνωση, φυγόκεντρες δυνάμεις.<br>" +
+    "Στροβιλοεναλλακτήρες: ειδικός τύπος, μεγάλες ταχύτητες, στρόβιλοι, κυλινδρικός δρομέας χωρίς φανερούς πόλους.";
+}
+function setupDrop() {
+  function enable(target, list) {
+    target.addEventListener("dragover", e => {
+      e.preventDefault();
+      const z = target.closest(".zone");
+      if (z) z.classList.add("over");
+    });
+    target.addEventListener("dragleave", e => {
+      const z = target.closest(".zone");
+      if (z && !z.contains(e.relatedTarget)) z.classList.remove("over");
+    });
+    target.addEventListener("drop", e => {
+      e.preventDefault();
+      const id = e.dataTransfer.getData("text/plain");
+      const chip = document.getElementById(id);
+      if (chip) list.appendChild(chip);
+      const z = target.closest(".zone");
+      if (z) z.classList.remove("over");
+    });
+    target.addEventListener("click", e => {
+      if (e.target.classList && e.target.classList.contains("chip")) return;
+      if (selected && list !== selected.parentElement) {
+        list.appendChild(selected);
+        selected.classList.remove("selected");
+        selected = null;
+      }
+    });
+  }
+  enable(document.querySelector(".bank"), document.getElementById("bank"));
+  document.querySelectorAll(".zone").forEach(z => {
+    const list = z.querySelector(".chips");
+    enable(z, list);
+    enable(list, list);
+  });
+}
+function checkDrag() {
+  let score = 0;
+  document.querySelectorAll(".chip").forEach(chip => {
+    chip.classList.remove("good","miss");
+    const z = chip.closest(".zone");
+    if (z && z.dataset.zone === chip.dataset.zone) {
+      chip.classList.add("good");
+      score++;
+    } else {
+      chip.classList.add("miss");
+    }
+  });
+  const r = document.getElementById("resB");
+  r.style.display = "block";
+  r.className = "res " + (score >= Math.ceil(cards.length*0.7) ? "ok" : "bad");
+  r.textContent = `Σκορ: ${score}/${cards.length}`;
+}
+function resetDrag() { renderDrag(); }
+
+renderMC("theory", theory, "keyTheory");
+renderDrag();
+setupDrop();
+renderMC("identify", identify, "keyIdentify");
+renderMC("scenarios", scenarios, "keyScenarios");
+</script>
+</body>
+</html>

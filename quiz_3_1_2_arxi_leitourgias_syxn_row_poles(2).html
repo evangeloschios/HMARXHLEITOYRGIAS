@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Κουίζ 3.1.2 - Αρχή λειτουργίας, συχνότητα, στροφές και ζεύγη πόλων</title>
+<style>
+:root {
+  --b:#1d4ed8; --bd:#0f3b82; --bl:#e8f0ff; --g:#15803d; --gl:#e9f8ef;
+  --r:#b91c1c; --rl:#fff0f0; --o:#f97316; --ol:#fff7ed; --p:#6d28d9; --pl:#f3e8ff;
+  --br:#d1d5db; --tx:#1f2937;
+}
+* { box-sizing:border-box; }
+body { margin:0; font-family:"Segoe UI", Arial, sans-serif; background:linear-gradient(180deg,#eef6ff,#fff); color:var(--tx); line-height:1.55; }
+header { background:linear-gradient(135deg,#0f3b82,#2563eb); color:white; text-align:center; padding:30px 16px; }
+main { max-width:1120px; margin:22px auto; padding:0 14px 42px; }
+section { background:white; border:1px solid var(--br); border-radius:18px; box-shadow:0 7px 20px #0001; margin:18px 0; padding:22px; }
+h1 { margin:0 0 8px; font-size:clamp(1.35rem,3vw,2.2rem); }
+h2 { margin-top:0; color:var(--bd); border-left:6px solid var(--b); padding-left:12px; }
+.note { background:var(--bl); border-left:5px solid var(--b); border-radius:12px; padding:12px 14px; margin:12px 0; }
+.warn { background:var(--ol); border-left:5px solid var(--o); border-radius:12px; padding:12px 14px; margin:12px 0; }
+.grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(275px,1fr)); gap:14px; }
+.box,.q,.scenario,.ex { background:#fbfdff; border:1px solid #e5e7eb; border-radius:14px; padding:14px; }
+.formula { display:inline-block; background:#f8fafc; border:1px solid #e2e8f0; border-radius:10px; padding:5px 8px; margin:3px; font-weight:800; }
+label.opt { display:block; background:#fff; border:1px solid #e5e7eb; border-radius:10px; padding:8px 10px; margin:6px 0; cursor:pointer; }
+input[type=text] { width:100%; padding:9px 10px; border:1px solid #cbd5e1; border-radius:10px; font-size:1rem; margin:4px 0 10px; }
+button { background:var(--b); color:white; border:0; border-radius:12px; padding:10px 14px; font-weight:700; cursor:pointer; margin:6px 6px 6px 0; }
+button.gray { background:#475569; } button.orange { background:var(--o); } button.purple { background:var(--p); }
+.res,.fb,.mini { display:none; margin-top:10px; border-radius:12px; padding:10px 12px; font-weight:700; }
+.ok { background:var(--gl); color:var(--g); border:1px solid #a7f3d0; }
+.bad { background:var(--rl); color:var(--r); border:1px solid #fecaca; }
+.key { display:none; background:var(--ol); border:1px solid #fed7aa; border-left:5px solid var(--o); border-radius:12px; margin-top:12px; padding:12px; }
+.sol { display:none; background:var(--pl); border:1px solid #d8b4fe; border-left:5px solid var(--p); border-radius:12px; margin-top:10px; padding:11px; }
+.correct { background:var(--gl)!important; border-color:#86efac!important; }
+.wrong { background:var(--rl)!important; border-color:#fecaca!important; }
+.bank,.dropgrid { border:1px dashed #cbd5e1; border-radius:16px; padding:14px; background:#f8fafc; touch-action:manipulation; }
+.chips { display:flex; flex-wrap:wrap; gap:10px; min-height:54px; }
+.chip { background:white; border:1px solid #cbd5e1; border-radius:999px; padding:9px 12px; cursor:grab; user-select:none; box-shadow:0 2px 7px #0000000d; }
+.chip.selected { outline:3px solid #fbbf24; background:#fffbeb; }
+.dropgrid { display:grid; grid-template-columns:repeat(auto-fit,minmax(245px,1fr)); gap:12px; }
+.zone { background:white; border:2px dashed #cbd5e1; border-radius:16px; padding:12px; min-height:175px; }
+.zone.over { background:#eef6ff; border-color:#60a5fa; }
+.zone h3 { margin:0 0 8px; color:var(--bd); font-size:1rem; }
+.zone .chips { display:block; }
+.zone .chip { display:block; border-radius:12px; margin:7px 0; }
+.chip.good { background:var(--gl); border-color:#86efac; }
+.chip.miss { background:var(--rl); border-color:#fecaca; }
+@media print { header,button { display:none; } .key,.sol { display:block; } section { box-shadow:none; } }
+</style>
+</head>
+<body>
+<header>
+<h1>Παρουσίαση – Εξάσκηση: Αρχή λειτουργίας, συχνότητα, στροφές και ζεύγη πόλων</h1>
+<p>Κεφάλαιο 3.1.2 — εναλλακτήρες εξωτερικών και εσωτερικών πόλων, σύγχρονη ταχύτητα, συχνότητα και ζεύγη πόλων.</p>
+</header>
+<main>
+
+<section>
+<h2>Σύντομη παρουσίαση</h2>
+<div class="grid">
+<div class="box"><h3>Εξωτερικοί ή σταθεροί πόλοι</h3><p>Οι αγωγοί του τυλίγματος κινούνται μέσα στο σταθερό μαγνητικό πεδίο. Η αρχή μοιάζει με των γεννητριών Σ.Ρ., αλλά εδώ δεν έχουμε συλλέκτη· έχουμε δακτυλίδια και ψήκτρες.</p></div>
+<div class="box"><h3>Εσωτερικοί ή περιστρεφόμενοι πόλοι</h3><p>Οι μαγνητικοί πόλοι βρίσκονται στο δρομέα και περιστρέφονται. Το επαγωγικό τύλιγμα βρίσκεται συνήθως στο στάτη. Ειδική περίπτωση είναι οι στροβιλοεναλλακτήρες.</p></div>
+<div class="box"><h3>Συχνότητα</h3><p>Η συχνότητα της παραγόμενης Η.Ε.Δ. εξαρτάται από τα ζεύγη πόλων και τη σύγχρονη ταχύτητα.</p><p><span class="formula">f = p·nₛ/60</span></p></div>
+<div class="box"><h3>Σύγχρονη ταχύτητα</h3><p>Η ταχύτητα που απαιτείται για παραγωγή σταθερής συχνότητας λέγεται σύγχρονη ταχύτητα.</p><p><span class="formula">nₛ = 60·f/p</span></p></div>
+</div>
+<div class="warn"><strong>Για δίκτυο 50 Hz:</strong> p=1 → 3000 στρ/min, p=2 → 1500, p=3 → 1000, p=4 → 750, p=5 → 600, p=6 → 500, p=10 → 300.</div>
+</section>
+
+<section>
+<h2>Μέρος Α — Κουίζ θεωρίας</h2>
+<div id="quizA"></div>
+<button onclick="checkA()">Έλεγχος</button><button class="gray" onclick="resetA()">Καθαρισμός</button><button class="orange" onclick="toggle('keyA')">Λύσεις</button>
+<div id="resA" class="res"></div><div id="keyA" class="key"></div>
+</section>
+
+<section>
+<h2>Μέρος Β — Drag & Drop: τύποι εναλλακτήρων και σχέσεις</h2>
+<div class="note">Σύρε κάθε καρτέλα στη σωστή κατηγορία. Σε κινητό/tablet πάτησε καρτέλα και μετά το πλαίσιο κατηγορίας.</div>
+<div class="bank"><h3>Καρτέλες</h3><div id="bank" class="chips"></div></div><br>
+<div class="dropgrid">
+<div class="zone" data-zone="external"><h3>Α. Εξωτερικοί πόλοι</h3><div class="chips"></div></div>
+<div class="zone" data-zone="internal"><h3>Β. Εσωτερικοί / περιστρεφόμενοι πόλοι</h3><div class="chips"></div></div>
+<div class="zone" data-zone="magnitudes"><h3>Γ. Μεγέθη</h3><div class="chips"></div></div>
+<div class="zone" data-zone="relations"><h3>Δ. Σχέσεις</h3><div class="chips"></div></div>
+<div class="zone" data-zone="table50"><h3>Ε. Πίνακας 50 Hz</h3><div class="chips"></div></div>
+</div>
+<button onclick="checkDrag()">Έλεγχος ταξινόμησης</button><button class="gray" onclick="resetDrag()">Ανακάτεμα</button><button class="orange" onclick="toggle('keyB')">Λύσεις</button>
+<div id="resB" class="res"></div><div id="keyB" class="key"></div>
+</section>
+
+<section>
+<h2>Μέρος Γ — Ασκήσεις υπολογισμών</h2>
+<div class="note">Γράψε μόνο αριθμό χωρίς μονάδα. Χρησιμοποίησε: <span class="formula">f = p·nₛ/60</span> <span class="formula">nₛ = 60·f/p</span> <span class="formula">p = 60·f/nₛ</span></div>
+<div id="exercises" class="grid"></div>
+<button onclick="checkCalcs()">Έλεγχος ασκήσεων</button><button class="gray" onclick="resetCalcs()">Καθαρισμός</button><button class="orange" onclick="toggle('keyC')">Λύσεις</button>
+<div id="resC" class="res"></div><div id="keyC" class="key"></div>
+</section>
+
+<section>
+<h2>Μέρος Δ — Ερωτήσεις θεωρίας και κατανόησης</h2>
+<div class="note">Διάβασε κάθε ερώτηση και επίλεξε τη σωστή απάντηση. Οι ερωτήσεις εδώ εστιάζουν στη θεωρία, χωρίς χρήση των τύπων.</div>
+<div id="scenarios" class="grid"></div>
+<button onclick="checkD()">Έλεγχος</button><button class="gray" onclick="resetD()">Καθαρισμός</button><button class="orange" onclick="toggle('keyD')">Λύσεις</button>
+<div id="resD" class="res"></div><div id="keyD" class="key"></div>
+</section>
+
+</main>
+<script>
+const questions = [{"q": "Στους εναλλακτήρες με εξωτερικούς ή σταθερούς πόλους, οι αγωγοί του τυλίγματος κινούνται μέσα στο σταθερό μαγνητικό πεδίο.", "choices": ["Σωστό", "Λάθος"], "correct": 0, "exp": "Σωστό. Η λειτουργία μοιάζει με αυτή των γεννητριών Σ.Ρ., αλλά αντί για συλλέκτη χρησιμοποιούνται δακτυλίδια."}, {"q": "Στους εναλλακτήρες με εξωτερικούς πόλους, στον άξονα υπάρχει συλλέκτης όπως στις γεννήτριες Σ.Ρ.", "choices": ["Σωστό", "Λάθος"], "correct": 1, "exp": "Λάθος. Η διαφορά είναι ότι δεν υπάρχει συλλέκτης, αλλά δακτυλίδια και ψήκτρες."}, {"q": "Στους εναλλακτήρες με εσωτερικούς ή περιστρεφόμενους πόλους, οι μαγνητικοί πόλοι βρίσκονται στο δρομέα.", "choices": ["Λάθος", "Σωστό"], "correct": 1, "exp": "Σωστό. Οι πόλοι περιστρέφονται και το επαγωγικό τύλιγμα βρίσκεται συνήθως στο στάτη."}, {"q": "Οι στροβιλοεναλλακτήρες είναι ειδικός τύπος εναλλακτήρων με περιστρεφόμενους πόλους.", "choices": ["Σωστό", "Λάθος"], "correct": 0, "exp": "Σωστό. Το βιβλίο τους αναφέρει ως ειδικό τύπο εναλλακτήρων με εσωτερικούς/περιστρεφόμενους πόλους."}, {"q": "Η συχνότητα της παραγόμενης Η.Ε.Δ. εξαρτάται από:", "choices": ["μόνο την τάση του φορτίου", "τις στροφές και τα ζεύγη πόλων", "μόνο την αντίσταση του φορτίου", "μόνο τη διατομή αγωγού"], "correct": 1, "exp": "Η συχνότητα εξαρτάται από τη σύγχρονη ταχύτητα nₛ και τα ζεύγη πόλων p."}, {"q": "Η σχέση συχνότητας, ζευγών πόλων και στροφών ανά λεπτό είναι:", "choices": ["f = p·nₛ/60", "f = 60·p/nₛ", "f = nₛ/p", "f = U/I"], "correct": 0, "exp": "Η βασική σχέση είναι f = p·nₛ/60."}, {"q": "Η σύγχρονη ταχύτητα σε στρ/min δίνεται από τη σχέση:", "choices": ["nₛ = p·f/60", "nₛ = 60·f/p", "nₛ = f/p μόνο", "nₛ = U·I"], "correct": 1, "exp": "Από f = p·nₛ/60 προκύπτει nₛ = 60·f/p."}, {"q": "Σε δίκτυο 50 Hz, διπολικός εναλλακτήρας, δηλαδή p=1, έχει σύγχρονη ταχύτητα 3000 στρ/min.", "choices": ["Σωστό", "Λάθος"], "correct": 0, "exp": "Σωστό. nₛ = 60·50/1 = 3000 στρ/min."}, {"q": "Σε δίκτυο 50 Hz, τετραπολικός εναλλακτήρας, δηλαδή p=2, έχει σύγχρονη ταχύτητα:", "choices": ["3000 στρ/min", "1500 στρ/min", "1000 στρ/min", "500 στρ/min"], "correct": 1, "exp": "nₛ = 60·50/2 = 1500 στρ/min."}, {"q": "Εξαπολικός εναλλακτήρας έχει p=3 ζεύγη πόλων.", "choices": ["Λάθος", "Σωστό"], "correct": 1, "exp": "Σωστό. Έξι πόλοι σημαίνουν τρία ζεύγη πόλων."}, {"q": "Όσο περισσότερα ζεύγη πόλων έχει ένας εναλλακτήρας, τόσο μικρότερη είναι η σύγχρονη ταχύτητα για την ίδια συχνότητα.", "choices": ["Σωστό", "Λάθος"], "correct": 0, "exp": "Σωστό. Από nₛ = 60·f/p, όταν αυξάνεται το p, μειώνεται το nₛ."}, {"q": "Για p=6 και f=50 Hz, η σύγχρονη ταχύτητα είναι 500 στρ/min.", "choices": ["Σωστό", "Λάθος"], "correct": 0, "exp": "nₛ = 60·50/6 = 500 στρ/min."}];
+const cards = [{"text": "Σταθεροί μαγνητικοί πόλοι", "zone": "external"}, {"text": "Κινούμενοι αγωγοί τυλίγματος", "zone": "external"}, {"text": "Δακτυλίδια αντί για συλλέκτη", "zone": "external"}, {"text": "Κατάλληλοι για μικρές ισχείς και χαμηλές τάσεις", "zone": "external"}, {"text": "Περιστρεφόμενοι μαγνητικοί πόλοι", "zone": "internal"}, {"text": "Μαγνητικοί πόλοι στο δρομέα", "zone": "internal"}, {"text": "Επαγωγικό τύλιγμα στο στάτη", "zone": "internal"}, {"text": "Κατάλληλοι για μεγαλύτερες ισχείς/τάσεις", "zone": "internal"}, {"text": "Στροβιλοεναλλακτήρες", "zone": "internal"}, {"text": "f: συχνότητα σε Hz", "zone": "magnitudes"}, {"text": "nₛ: σύγχρονη ταχύτητα", "zone": "magnitudes"}, {"text": "p: ζεύγη πόλων", "zone": "magnitudes"}, {"text": "2p: συνολικός αριθμός πόλων", "zone": "magnitudes"}, {"text": "f = p·nₛ/60", "zone": "relations"}, {"text": "nₛ = 60·f/p", "zone": "relations"}, {"text": "p = 60·f/nₛ", "zone": "relations"}, {"text": "nₛ = f/p σε στρ/sec", "zone": "relations"}, {"text": "p=1 → 3000 στρ/min", "zone": "table50"}, {"text": "p=2 → 1500 στρ/min", "zone": "table50"}, {"text": "p=3 → 1000 στρ/min", "zone": "table50"}, {"text": "p=4 → 750 στρ/min", "zone": "table50"}, {"text": "p=6 → 500 στρ/min", "zone": "table50"}];
+const calcs = [{"q": "1. Εξαπολικός εναλλακτήρας έχει p=3 και περιστρέφεται με nₛ=1000 στρ/min. Να βρεθεί η συχνότητα f.", "fields": [{"label": "f σε Hz =", "ans": 50}], "solution": "f = p·nₛ/60 = 3·1000/60 = 50 Hz."}, {"q": "2. Τετραπολικός εναλλακτήρας έχει p=2 και λειτουργεί σε δίκτυο f=50 Hz. Να βρεθεί η σύγχρονη ταχύτητα nₛ.", "fields": [{"label": "nₛ σε στρ/min =", "ans": 1500}], "solution": "nₛ = 60·f/p = 60·50/2 = 1500 στρ/min."}, {"q": "3. Διπολικός εναλλακτήρας έχει p=1 και λειτουργεί σε f=50 Hz. Να βρεθεί η nₛ.", "fields": [{"label": "nₛ σε στρ/min =", "ans": 3000}], "solution": "nₛ = 60·50/1 = 3000 στρ/min."}, {"q": "4. Εναλλακτήρας με p=4 ζεύγη πόλων περιστρέφεται με nₛ=750 στρ/min. Να βρεθεί η f.", "fields": [{"label": "f σε Hz =", "ans": 50}], "solution": "f = p·nₛ/60 = 4·750/60 = 50 Hz."}, {"q": "5. Εναλλακτήρας πρέπει να δώσει f=50 Hz με nₛ=600 στρ/min. Να βρεθούν τα ζεύγη πόλων p και ο συνολικός αριθμός πόλων 2p.", "fields": [{"label": "p =", "ans": 5}, {"label": "2p πόλοι =", "ans": 10}], "solution": "p = 60·f/nₛ = 60·50/600 = 5 ζεύγη. Συνολικοί πόλοι = 2p = 10."}, {"q": "6. Εναλλακτήρας έχει 12 πόλους. Λειτουργεί σε f=50 Hz. Να βρεθούν p και nₛ.", "fields": [{"label": "p =", "ans": 6}, {"label": "nₛ σε στρ/min =", "ans": 500}], "solution": "12 πόλοι ⇒ p = 12/2 = 6. nₛ = 60·50/6 = 500 στρ/min."}, {"q": "7. Εναλλακτήρας έχει p=10 και πρέπει να δώσει f=50 Hz. Να βρεθεί η nₛ.", "fields": [{"label": "nₛ σε στρ/min =", "ans": 300}], "solution": "nₛ = 60·50/10 = 300 στρ/min."}, {"q": "8. Εναλλακτήρας περιστρέφεται με nₛ=1500 στρ/min και δίνει f=50 Hz. Να βρεθούν p και ο συνολικός αριθμός πόλων.", "fields": [{"label": "p =", "ans": 2}, {"label": "2p πόλοι =", "ans": 4}], "solution": "p = 60·50/1500 = 2 ζεύγη. Συνολικοί πόλοι = 4."}];
+const scenarios = [{"q": "Σε εναλλακτήρα με εξωτερικούς ή σταθερούς πόλους, ποιο μέρος παραμένει ακίνητο;", "choices": ["Οι αγωγοί του τυλίγματος", "Τα δακτυλίδια", "Οι μαγνητικοί πόλοι", "Ο άξονας"], "correct": 2, "exp": "Στους εναλλακτήρες με εξωτερικούς πόλους, οι μαγνητικοί πόλοι είναι σταθεροί."}, {"q": "Σε εναλλακτήρα με εξωτερικούς πόλους, ποιο μέρος κινείται μέσα στο μαγνητικό πεδίο;", "choices": ["Οι σταθεροί πόλοι", "Οι αγωγοί του τυλίγματος", "Το κέλυφος", "Το κιβώτιο ακροδεκτών"], "correct": 1, "exp": "Οι αγωγοί του τυλίγματος κινούνται μέσα στο μαγνητικό πεδίο και έτσι επάγεται τάση."}, {"q": "Ποιο στοιχείο διαφοροποιεί τον εναλλακτήρα από τη γεννήτρια Σ.Ρ. ως προς τη λήψη της τάσης;", "choices": ["Δεν έχει καθόλου τύλιγμα", "Δεν έχει μαγνητικό πεδίο", "Χρησιμοποιεί μόνο πυκνωτή", "Χρησιμοποιεί δακτυλίδια αντί για συλλέκτη"], "correct": 3, "exp": "Στον εναλλακτήρα χρησιμοποιούνται δακτυλίδια και ψήκτρες, όχι συλλέκτης όπως στη γεννήτρια Σ.Ρ."}, {"q": "Σε εναλλακτήρα με εσωτερικούς ή περιστρεφόμενους πόλους, πού βρίσκονται οι μαγνητικοί πόλοι;", "choices": ["Στο δρομέα", "Στο κιβώτιο ακροδεκτών", "Στις ψήκτρες", "Στο φορτίο"], "correct": 0, "exp": "Οι μαγνητικοί πόλοι βρίσκονται στο δρομέα και περιστρέφονται."}, {"q": "Σε εναλλακτήρα με εσωτερικούς πόλους, πού βρίσκεται συνήθως το επαγωγικό τύλιγμα;", "choices": ["Στις ψήκτρες", "Στο φορτίο", "Στο στάτη", "Στον άξονα χωρίς αύλακες"], "correct": 2, "exp": "Συνήθως το επαγωγικό τύλιγμα βρίσκεται στο στάτη."}, {"q": "Γιατί οι εναλλακτήρες με εσωτερικούς πόλους είναι κατάλληλοι για μεγαλύτερες ισχείς και τάσεις;", "choices": ["Επειδή δεν έχουν μαγνητικό πεδίο", "Επειδή το επαγωγικό τύλιγμα μένει ακίνητο στο στάτη", "Επειδή λειτουργούν μόνο με συνεχές ρεύμα", "Επειδή έχουν συλλέκτη Σ.Ρ."], "correct": 1, "exp": "Το ακίνητο επαγωγικό τύλιγμα στο στάτη διευκολύνει την κατασκευή και τη μόνωση σε μεγάλες τάσεις και ισχείς."}, {"q": "Ποιος τύπος εναλλακτήρα είναι ειδική περίπτωση εναλλακτήρα με περιστρεφόμενους πόλους;", "choices": ["Μετασχηματιστής τάσης", "Αυτομετασχηματιστής", "Ανορθωτής", "Στροβιλοεναλλακτήρας"], "correct": 3, "exp": "Οι στροβιλοεναλλακτήρες αναφέρονται ως ειδικός τύπος εναλλακτήρων με περιστρεφόμενους πόλους."}, {"q": "Ποια περιγραφή ταιριάζει καλύτερα στους εναλλακτήρες με εξωτερικούς πόλους;", "choices": ["Κατάλληλοι κυρίως για μικρές ισχείς και χαμηλές τάσεις", "Κατάλληλοι μόνο για τεράστιες ισχείς", "Δεν χρειάζονται ψήκτρες", "Δεν παράγουν εναλλασσόμενη τάση"], "correct": 0, "exp": "Οι εναλλακτήρες με εξωτερικούς πόλους χρησιμοποιούνται κυρίως σε μικρότερες ισχείς και χαμηλότερες τάσεις."}, {"q": "Ποια πρόταση είναι σωστή για τους εναλλακτήρες με εσωτερικούς πόλους;", "choices": ["Οι πόλοι είναι πάντα ακίνητοι", "Το επαγωγικό τύλιγμα βρίσκεται πάντα στο φορτίο", "Οι πόλοι περιστρέφονται και δημιουργούν μεταβαλλόμενο μαγνητικό πεδίο ως προς το στάτη", "Χρησιμοποιούν συλλέκτη για παραγωγή Σ.Ρ."], "correct": 2, "exp": "Οι περιστρεφόμενοι πόλοι δημιουργούν μεταβολή της μαγνητικής ροής ως προς το ακίνητο τύλιγμα του στάτη."}, {"q": "Γιατί στους εναλλακτήρες μεγάλης ισχύος προτιμάται συνήθως το επαγωγικό τύλιγμα να βρίσκεται στο στάτη;", "choices": ["Για να μη χρειάζεται καθόλου μαγνητικό πεδίο", "Για ευκολότερη μόνωση και ασφαλέστερη λήψη της μεγάλης τάσης από ακίνητους ακροδέκτες", "Για να παράγεται μόνο συνεχές ρεύμα", "Για να καταργηθούν οι μαγνητικοί πόλοι"], "correct": 1, "exp": "Όταν το τύλιγμα που δίνει τη μεγάλη τάση είναι ακίνητο, η μόνωση και η σύνδεση με το εξωτερικό κύκλωμα γίνονται ευκολότερα και ασφαλέστερα."}, {"q": "Σε εναλλακτήρα με περιστρεφόμενους πόλους, γιατί δεν χρειάζεται να παίρνουμε τη μεγάλη παραγόμενη ισχύ από το κινούμενο μέρος;", "choices": ["Επειδή η μηχανή δεν έχει δρομέα", "Επειδή οι ψήκτρες δίνουν πάντα μηδενική τάση", "Επειδή η συχνότητα δεν εξαρτάται από την κίνηση", "Επειδή η κύρια παραγόμενη ισχύς λαμβάνεται από το ακίνητο τύλιγμα του στάτη"], "correct": 3, "exp": "Στους εναλλακτήρες με περιστρεφόμενους πόλους, η κύρια παραγόμενη ισχύς λαμβάνεται από το στάτη, ενώ ο δρομέας σχετίζεται με τη διέγερση."}, {"q": "Ποια επιλογή περιγράφει σωστά τη βασική ιδέα λειτουργίας του εναλλακτήρα;", "choices": ["Σχετική κίνηση μαγνητικού πεδίου και αγωγών", "Ακινησία όλων των μερών", "Μετατροπή ηλεκτρικής ενέργειας σε χημική", "Μέτρηση μόνο της αντίστασης"], "correct": 0, "exp": "Η παραγωγή τάσης βασίζεται στη σχετική κίνηση ανάμεσα στο μαγνητικό πεδίο και τους αγωγούς."}];
+
+function shuffle(a) {
+  const arr = [...a];
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+}
+function toggle(id) {
+  const e = document.getElementById(id);
+  e.style.display = e.style.display === "block" ? "none" : "block";
+}
+function norm(v) { return String(v).trim().replace(",", "."); }
+function eq(a,b) {
+  const A = Number(a), B = Number(b);
+  if (!isFinite(A) || !isFinite(B)) return false;
+  const tol = Math.max(0.01, Math.abs(B)*0.003);
+  return Math.abs(A - B) <= tol;
+}
+
+function renderA() {
+  const box = document.getElementById("quizA");
+  box.innerHTML = "";
+  questions.forEach((q, i) => {
+    const div = document.createElement("div");
+    div.className = "q";
+    let html = `<p><b>${i+1}. ${q.q}</b></p>`;
+    q.choices.forEach((c, j) => html += `<label class="opt"><input type="radio" name="qa${i}" value="${j}"> ${c}</label>`);
+    div.innerHTML = html;
+    box.appendChild(div);
+  });
+  document.getElementById("keyA").innerHTML = "<b>Λύσεις:</b><br>" + questions.map((q,i)=>`${i+1}. ${q.choices[q.correct]} — ${q.exp}`).join("<br>");
+}
+function checkA() {
+  let score = 0;
+  questions.forEach((q, i) => {
+    document.querySelectorAll(`input[name="qa${i}"]`).forEach(inp => {
+      const lab = inp.closest("label");
+      lab.classList.remove("correct","wrong");
+      if (Number(inp.value) === q.correct) lab.classList.add("correct");
+      if (inp.checked && Number(inp.value) !== q.correct) lab.classList.add("wrong");
+    });
+    const checked = document.querySelector(`input[name="qa${i}"]:checked`);
+    if (checked && Number(checked.value) === q.correct) score++;
+  });
+  const r = document.getElementById("resA");
+  r.style.display = "block";
+  r.className = "res " + (score >= 9 ? "ok" : "bad");
+  r.textContent = `Σκορ: ${score}/${questions.length}`;
+}
+function resetA() {
+  document.querySelectorAll("#quizA input").forEach(i => i.checked = false);
+  document.querySelectorAll("#quizA label").forEach(l => l.classList.remove("correct","wrong"));
+  document.getElementById("resA").style.display = "none";
+}
+
+let selected = null;
+function addChipEvents(chip) {
+  chip.draggable = true;
+  chip.addEventListener("dragstart", e => e.dataTransfer.setData("text/plain", chip.id));
+  chip.addEventListener("click", () => {
+    if (selected) selected.classList.remove("selected");
+    selected = chip;
+    chip.classList.add("selected");
+  });
+}
+function renderDrag() {
+  const bank = document.getElementById("bank");
+  bank.innerHTML = "";
+  document.querySelectorAll(".zone .chips").forEach(z => z.innerHTML = "");
+  shuffle(cards).forEach((c, i) => {
+    const chip = document.createElement("div");
+    chip.className = "chip";
+    chip.textContent = c.text;
+    chip.dataset.zone = c.zone;
+    chip.id = "chip_" + i + "_" + Math.random().toString(16).slice(2);
+    addChipEvents(chip);
+    bank.appendChild(chip);
+  });
+  document.getElementById("resB").style.display = "none";
+  document.getElementById("keyB").innerHTML =
+    "<b>Λύσεις:</b><br>" +
+    "Εξωτερικοί πόλοι: σταθεροί πόλοι, κινούμενοι αγωγοί, δακτυλίδια αντί συλλέκτη, μικρές ισχείς/χαμηλές τάσεις.<br>" +
+    "Εσωτερικοί πόλοι: περιστρεφόμενοι πόλοι, πόλοι στο δρομέα, επαγωγικό τύλιγμα στο στάτη, μεγαλύτερες ισχείς/τάσεις, στροβιλοεναλλακτήρες.<br>" +
+    "Μεγέθη: f, nₛ, p, 2p.<br>" +
+    "Σχέσεις: f=p·nₛ/60, nₛ=60·f/p, p=60·f/nₛ, nₛ=f/p σε στρ/sec.<br>" +
+    "50 Hz: p=1→3000, p=2→1500, p=3→1000, p=4→750, p=6→500.";
+}
+function setupDrop() {
+  function enable(target, list) {
+    target.addEventListener("dragover", e => {
+      e.preventDefault();
+      const z = target.closest(".zone");
+      if (z) z.classList.add("over");
+    });
+    target.addEventListener("dragleave", e => {
+      const z = target.closest(".zone");
+      if (z && !z.contains(e.relatedTarget)) z.classList.remove("over");
+    });
+    target.addEventListener("drop", e => {
+      e.preventDefault();
+      const id = e.dataTransfer.getData("text/plain");
+      const chip = document.getElementById(id);
+      if (chip) list.appendChild(chip);
+      const z = target.closest(".zone");
+      if (z) z.classList.remove("over");
+    });
+    target.addEventListener("click", e => {
+      if (e.target.classList && e.target.classList.contains("chip")) return;
+      if (selected && list !== selected.parentElement) {
+        list.appendChild(selected);
+        selected.classList.remove("selected");
+        selected = null;
+      }
+    });
+  }
+  enable(document.querySelector(".bank"), document.getElementById("bank"));
+  document.querySelectorAll(".zone").forEach(z => {
+    const list = z.querySelector(".chips");
+    enable(z, list);
+    enable(list, list);
+  });
+}
+function checkDrag() {
+  let score = 0;
+  document.querySelectorAll(".chip").forEach(chip => {
+    chip.classList.remove("good","miss");
+    const z = chip.closest(".zone");
+    if (z && z.dataset.zone === chip.dataset.zone) {
+      chip.classList.add("good");
+      score++;
+    } else {
+      chip.classList.add("miss");
+    }
+  });
+  const r = document.getElementById("resB");
+  r.style.display = "block";
+  r.className = "res " + (score >= 17 ? "ok" : "bad");
+  r.textContent = `Σκορ: ${score}/${cards.length}`;
+}
+function resetDrag() { renderDrag(); }
+
+function renderCalcs() {
+  const box = document.getElementById("exercises");
+  box.innerHTML = "";
+  calcs.forEach((ex, i) => {
+    const div = document.createElement("div");
+    div.className = "ex";
+    let html = `<p><b>${ex.q}</b></p>`;
+    ex.fields.forEach((f, j) => {
+      html += `<label>${f.label}</label><input type="text" data-i="${i}" data-j="${j}" placeholder="Γράψε αριθμό">`;
+    });
+    html += `<button class="purple" onclick="toggle('sol${i}')">Εμφάνιση λύσης</button><div id="mini${i}" class="mini"></div><div id="sol${i}" class="sol">${ex.solution}</div>`;
+    div.innerHTML = html;
+    box.appendChild(div);
+  });
+  document.getElementById("keyC").innerHTML = "<b>Λύσεις:</b><br>" + calcs.map((ex,i)=>`${i+1}. ${ex.solution}`).join("<br>");
+}
+function checkCalcs() {
+  let score = 0, total = 0;
+  calcs.forEach((ex, i) => {
+    let local = true;
+    ex.fields.forEach((f, j) => {
+      total++;
+      const inp = document.querySelector(`input[data-i="${i}"][data-j="${j}"]`);
+      inp.classList.remove("correct","wrong");
+      if (eq(norm(inp.value), f.ans)) {
+        score++;
+        inp.classList.add("correct");
+      } else {
+        local = false;
+        inp.classList.add("wrong");
+      }
+    });
+    const m = document.getElementById("mini" + i);
+    m.style.display = "block";
+    m.className = "mini " + (local ? "ok" : "bad");
+    m.textContent = local ? "Σωστό!" : "Έλεγξε ξανά ή πάτησε «Εμφάνιση λύσης».";
+  });
+  const r = document.getElementById("resC");
+  r.style.display = "block";
+  r.className = "res " + (score >= Math.ceil(total*0.75) ? "ok" : "bad");
+  r.textContent = `Σκορ: ${score}/${total}`;
+}
+function resetCalcs() {
+  document.querySelectorAll("#exercises input").forEach(i => { i.value = ""; i.classList.remove("correct","wrong"); });
+  document.querySelectorAll("#exercises .mini,#exercises .sol").forEach(e => e.style.display = "none");
+  document.getElementById("resC").style.display = "none";
+}
+
+function renderD() {
+  const box = document.getElementById("scenarios");
+  box.innerHTML = "";
+  scenarios.forEach((q, i) => {
+    const div = document.createElement("div");
+    div.className = "scenario";
+    let html = `<p><b>${i+1}. ${q.q}</b></p>`;
+    q.choices.forEach((c, j) => html += `<label class="opt"><input type="radio" name="sc${i}" value="${j}"> ${c}</label>`);
+    html += `<div id="fb${i}" class="fb"></div>`;
+    div.innerHTML = html;
+    box.appendChild(div);
+  });
+  document.getElementById("keyD").innerHTML = "<b>Λύσεις:</b><br>" + scenarios.map((q,i)=>`${i+1}. ${q.choices[q.correct]} — ${q.exp}`).join("<br>");
+}
+function checkD() {
+  let score = 0;
+  scenarios.forEach((q, i) => {
+    document.querySelectorAll(`input[name="sc${i}"]`).forEach(inp => {
+      const lab = inp.closest("label");
+      lab.classList.remove("correct","wrong");
+      if (Number(inp.value) === q.correct) lab.classList.add("correct");
+      if (inp.checked && Number(inp.value) !== q.correct) lab.classList.add("wrong");
+    });
+    const checked = document.querySelector(`input[name="sc${i}"]:checked`);
+    const fb = document.getElementById("fb" + i);
+    fb.style.display = "block";
+    if (checked && Number(checked.value) === q.correct) {
+      score++;
+      fb.className = "fb ok";
+      fb.textContent = "Σωστό! " + q.exp;
+    } else {
+      fb.className = "fb bad";
+      fb.textContent = "Θέλει διόρθωση. " + q.exp;
+    }
+  });
+  const r = document.getElementById("resD");
+  r.style.display = "block";
+  r.className = "res " + (score >= 9 ? "ok" : "bad");
+  r.textContent = `Σκορ: ${score}/${scenarios.length}`;
+}
+function resetD() {
+  document.querySelectorAll("#scenarios input").forEach(i => i.checked = false);
+  document.querySelectorAll("#scenarios label").forEach(l => l.classList.remove("correct","wrong"));
+  document.querySelectorAll(".fb").forEach(f => f.style.display = "none");
+  document.getElementById("resD").style.display = "none";
+}
+
+renderA();
+renderDrag();
+setupDrop();
+renderCalcs();
+renderD();
+</script>
+</body>
+</html>
